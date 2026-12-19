@@ -23,10 +23,10 @@ def demander_nombre():
         print("Le nombre doit être entre 1 et 100.")
 
 
-def main():
+def jouer_une_partie():
+    """Déroule une partie complète."""
     nombre_secret = choisir_nombre()
     essais = 0
-    print("Bienvenue dans le jeu Devine le nombre !")
     print("J'ai choisi un nombre entre 1 et 100.")
 
     while True:
@@ -39,3 +39,17 @@ def main():
         else:
             print(f"Bravo, tu as trouvé {nombre_secret} en {essais} essai(s) !")
             break
+
+
+def main():
+    print("Bienvenue dans le jeu Devine le nombre !")
+    while True:
+        jouer_une_partie()
+        rejouer = input("Veux-tu rejouer ? (o/n) : ").lower()
+        if rejouer != "o":
+            print("Merci d'avoir joué, à bientôt !")
+            break
+
+
+if __name__ == "__main__":
+    main()
